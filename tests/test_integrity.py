@@ -333,3 +333,95 @@ def test_end_to_end_pipeline_modules_isolated_tmp(tmp_path: Path) -> None:
     assert exported["excel"].exists()
     assert exported["json"].exists()
 
+
+def test_love_calculator_status_review_and_duration_forecast(
+    sample_bridge_params: CalibratedBridgeParams,
+) -> None:
+    """Verify mathematical love calculator differentiates optimal sync vs trauma-bond IR."""
+    from src.love_calculator import CoupleInput, evaluate_couple_forecast
+
+    optimal_couple = CoupleInput(
+        partner_a_name="Maya",
+        partner_b_name="Ethan",
+        is_currently_together=True,
+        months_together=6,
+        t_pre_months=9.0,
+        attr_10=7.2,
+        fun_10=8.4,
+        shar_10=8.5,
+        sinc_10=8.0,
+        prob_10=8.0,
+        selectivity_yes_rate=0.38,
+        attachment_a="Secure",
+        attachment_b="Secure",
+        responsiveness_r=0.86,
+        novelty_v=0.68,
+        volatility_lambda=0.05,
+        pacing_d=0.50,
+    )
+    trauma_bond = CoupleInput(
+        partner_a_name="Chloe",
+        partner_b_name="Noah",
+        is_currently_together=True,
+        months_together=1,
+        t_pre_months=0.0,
+        attr_10=8.5,
+        fun_10=8.0,
+        shar_10=5.0,
+        sinc_10=4.5,
+        prob_10=4.5,
+        selectivity_yes_rate=0.35,
+        attachment_a="Anxious",
+        attachment_b="Dismissing",
+        responsiveness_r=0.22,
+        novelty_v=0.82,
+        volatility_lambda=0.88,
+        pacing_d=0.45,
+    )
+
+    res_opt_1 = evaluate_couple_forecast(optimal_couple, bridge_params=sample_bridge_params, seed=77)
+    res_opt_2 = evaluate_couple_forecast(optimal_couple, bridge_params=sample_bridge_params, seed=77)
+    res_ir = evaluate_couple_forecast(trauma_bond, bridge_params=sample_bridge_params, seed=77)
+
+    assert res_opt_1["love_score_100"] == res_opt_2["love_score_100"]
+    assert res_opt_1["regime_diagnosis"] == "Optimal Perfect Sync"
+    assert "Trauma-Bond" in res_ir["regime_diagnosis"]
+    assert res_opt_1["duration_forecast"]["prob_together_24m_ahead"] > 0.70
+    assert res_ir["duration_forecast"]["prob_together_24m_ahead"] < 0.05
+    assert res_opt_1["duration_forecast"]["median_months"] > res_ir["duration_forecast"]["median_months"]
+
+
+def test_web_app_dom_bindings_and_csp_security() -> None:
+    """Verify web/index.html CSP header, zero unsafe innerHTML, and 100% DOM ID alignment."""
+    import re
+    from src.config import PROJECT_ROOT
+
+    html_txt = (PROJECT_ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    app_txt = (PROJECT_ROOT / "web" / "app.js").read_text(encoding="utf-8")
+
+    assert "Content-Security-Policy" in html_txt
+    assert "script-src 'self'" in html_txt
+    assert "innerHTML" not in app_txt
+
+    html_ids = set(re.findall(r'id="([^"]+)"', html_txt))
+    js_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_txt))
+    for sf in (
+        "monthsTogether",
+        "tPreMonths",
+        "attr",
+        "fun",
+        "shar",
+        "sinc",
+        "prob",
+        "selectivityPct",
+        "r_s",
+        "v_s",
+        "lambda_s",
+        "d_s",
+    ):
+        js_ids.add(sf)
+        js_ids.add(f"{sf}Val")
+    assert not (js_ids - html_ids), f"Missing HTML IDs: {js_ids - html_ids}"
+
+
+

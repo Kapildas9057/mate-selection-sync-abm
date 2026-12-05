@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+  />
+  <title>SyncLab · Mathematical Love Calculator, Status Review &amp; Duration Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-title">SyncLab · Empirical Relationship Forecaster</div>
+          <div class="brand-sub">Calibrated on Columbia Speed Dating (N = 6,962) + 24–60 Month Neurobiological ABM</div>
+        </div>
+      </div>
+
+      <div class="preset-strip" aria-label="Preset Relationship Archetypes">
+        <span class="preset-label">Try Archetype:</span>
+        <button type="button" class="preset-pill active" data-preset="friendsToLovers">Friends → Lovers</button>
+        <button type="button" class="preset-pill" data-preset="coldSpark">First-Date Spark</button>
+        <button type="button" class="preset-pill" data-preset="traumaBondIR">Hot &amp; Cold (IR)</button>
+        <button type="button" class="preset-pill" data-preset="aloofHypo">Aloof Drift</button>
+        <button type="button" class="preset-pill" data-preset="overPacedHyper">Over-Paced Sprint</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT CALIBRATION STUDIO -->
+    <aside class="studio-panel" aria-label="Couple Calibration Controls">
+      <h1 class="panel-heading">Couple Calibration</h1>
+      <p class="panel-caption">Adjust real psychometric &amp; behavioral cues. 100% private in-browser math.</p>
+
+      <div class="names-row">
+        <div class="field-group">
+          <label for="partnerA">Partner A</label>
+          <input id="partnerA" class="text-input" type="text" maxlength="28" value="Maya" />
+        </div>
+        <div class="field-group">
+          <label for="partnerB">Partner B</label>
+          <input id="partnerB" class="text-input" type="text" maxlength="28" value="Ethan" />
+        </div>
+      </div>
+
+      <div class="segmented-toggle" role="tablist" aria-label="Relationship Stage">
+        <button type="button" class="seg-btn active" id="modeTogetherBtn" data-together="true">
+          Currently Together
+        </button>
+        <button type="button" class="seg-btn" id="modeSparkBtn" data-together="false">
+          Pre-Dating / Crushing
+        </button>
+      </div>
+
+      <div class="slider-row" id="monthsTogetherRow">
+        <div class="slider-header">
+          <span>Months Currently Together (t_curr)</span>
+          <span class="slider-val" id="monthsTogetherVal">8 mo</span>
+        </div>
+        <input id="monthsTogether" type="range" min="0" max="36" step="1" value="8" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Pre-Dating Acquaintance (t_pre)</span>
+          <span class="slider-val" id="tPreMonthsVal">9 mo</span>
+        </div>
+        <input id="tPreMonths" type="range" min="0" max="18" step="0.5" value="9" />
+      </div>
+
+      <!-- STAGE 1 EMPIRICAL CUES -->
+      <div class="section-divider">
+        <h3>Stage 1 · Entry &amp; Chemistry Cues</h3>
+        <span class="mini-pill" id="looksDecayBadge">Looks wt: 13.8%</span>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Physical Attraction (attr_o)</span>
+          <span class="slider-val" id="attrVal">6.8 / 10</span>
+        </div>
+        <input id="attr" type="range" min="1" max="10" step="0.1" value="6.8" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Playful Humor &amp; Fun (fun_o)</span>
+          <span class="slider-val" id="funVal">8.4 / 10</span>
+        </div>
+        <input id="fun" type="range" min="1" max="10" step="0.1" value="8.4" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Shared Interests &amp; Sync (shar_o)</span>
+          <span class="slider-val" id="sharVal">8.5 / 10</span>
+        </div>
+        <input id="shar" type="range" min="1" max="10" step="0.1" value="8.5" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Perceived Sincerity (sinc_o)</span>
+          <span class="slider-val" id="sincVal">8.2 / 10</span>
+        </div>
+        <input id="sinc" type="range" min="1" max="10" step="0.1" value="8.2" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Expected Reciprocity (prob_o)</span>
+          <span class="slider-val" id="probVal">8.0 / 10</span>
+        </div>
+        <input id="prob" type="range" min="1" max="10" step="0.1" value="8.0" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Romantic Unselectivity (LOO Yes-Rate)</span>
+          <span class="slider-val" id="selectivityPctVal">38%</span>
+        </div>
+        <input id="selectivityPct" type="range" min="5" max="95" step="1" value="38" />
+      </div>
+
+      <!-- STAGE 2 ATTACHMENT & DYNAMICS -->
+      <div class="section-divider">
+        <h3>Stage 2 · Attachment &amp; Bonding</h3>
+        <span class="mini-pill" id="thetaBadge">θ_a = 0.42</span>
+      </div>
+
+      <div class="names-row">
+        <div class="field-group">
+          <label for="attachmentA">Partner A Style</label>
+          <select id="attachmentA" class="select-input">
+            <option value="Secure" selected>Secure</option>
+            <option value="Anxious">Anxious-Preoccupied</option>
+            <option value="Dismissing">Dismissing-Avoidant</option>
+            <option value="Fearful">Fearful-Avoidant</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="attachmentB">Partner B Style</label>
+          <select id="attachmentB" class="select-input">
+            <option value="Secure" selected>Secure</option>
+            <option value="Anxious">Anxious-Preoccupied</option>
+            <option value="Dismissing">Dismissing-Avoidant</option>
+            <option value="Fearful">Fearful-Avoidant</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Emotional Responsiveness (r_s)</span>
+          <span class="slider-val" id="r_sVal">0.85</span>
+        </div>
+        <input id="r_s" type="range" min="0" max="1" step="0.01" value="0.85" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Shared Novelty &amp; Growth (v_s)</span>
+          <span class="slider-val" id="v_sVal">0.68</span>
+        </div>
+        <input id="v_s" type="range" min="0" max="1" step="0.01" value="0.68" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Hot-Cold Volatility (λ_s)</span>
+          <span class="slider-val" id="lambda_sVal">0.06</span>
+        </div>
+        <input id="lambda_s" type="range" min="0" max="1" step="0.01" value="0.06" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Commitment Pacing Speed (d_s)</span>
+          <span class="slider-val" id="d_sVal">0.52</span>
+        </div>
+        <input id="d_s" type="range" min="0" max="1" step="0.01" value="0.52" />
+      </div>
+    </aside>
+
+    <!-- RIGHT BENTO DASHBOARD -->
+    <section class="bento-grid" aria-label="Mathematical Love Forecast and Status Review">
+      <!-- BENTO 1: HERO FORECAST & PRESENT STATUS -->
+      <article class="bento-card span-12 hero-card">
+        <div>
+          <div class="couple-eyebrow" id="coupleHeadlineEyebrow">MAYA &amp; ETHAN · 900 MONTE CARLO TRAJECTORIES</div>
+          <div class="verdict-badge tone-good" id="verdictBadge">Optimal Calibrated Synchronization</div>
+          <h2 class="verdict-headline" id="verdictHeadline">Likely Together Long-Term</h2>
+          <p class="verdict-sub" id="verdictSubtitle">
+            Intimacy compounds fast enough to clear both the Month-6 shift and Month-12 habituation cliff.
+          </p>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">Calibrated Love Index</div>
+              <div class="kpi-num" id="kpiLoveScore">91.4 / 100</div>
+              <div class="kpi-foot" id="kpiEntryFoot">M0 Entry Gate: 78.2%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Predicted Duration</div>
+              <div class="kpi-num" id="kpiMedianDuration">5.0+ yrs</div>
+              <div class="kpi-foot" id="kpiIqrFoot">IQR: 48 – 60+ mo</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Stay-Together Odds</div>
+              <div class="kpi-num" id="kpiStay24">94.2%</div>
+              <div class="kpi-foot" id="kpiStay60Foot">+24m ahead · 5yr: 86.1%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRESENT STATUS REVIEW GAUGES -->
+        <div class="status-box">
+          <div class="status-box-header">
+            <span class="status-box-title" id="presentStatusHeading">Present Status Review (Month 8)</span>
+            <span class="mini-pill" id="marginPill">Margin: +0.31</span>
+          </div>
+
+          <div class="gauge-item">
+            <div class="gauge-top">
+              <span>Dopamine Passion (P_t)</span>
+              <span id="valPassion">0.62</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill fill-passion" id="barPassion" style="width: 62%"></div>
+            </div>
+          </div>
+
+          <div class="gauge-item">
+            <div class="gauge-top">
+              <span>Oxytocin Intimacy Bond (I_t)</span>
+              <span id="valIntimacy">0.98</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill fill-intimacy" id="barIntimacy" style="width: 98%"></div>
+            </div>
+          </div>
+
+          <div class="gauge-item">
+            <div class="gauge-top">
+              <span>Conflict &amp; Volatility Load (C_t)</span>
+              <span id="valConflict">0.03</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill fill-conflict" id="barConflict" style="width: 3%"></div>
+            </div>
+          </div>
+
+          <div class="gauge-item">
+            <div class="gauge-top">
+              <span>Dyadic Relationship Utility (U_t)</span>
+              <span id="valUtility">0.85</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill fill-utility" id="barUtility" style="width: 85%"></div>
+            </div>
+          </div>
+
+          <div class="utility-threshold-note">
+            <span id="thresholdExplain">Breakup Gate θ_a = 0.42</span>
+            <span id="hazardWindowNote">Peak Hazard Window: Month 13</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- BENTO 2: 60-MONTH SURVIVAL CURVE -->
+      <article class="bento-card span-6">
+        <div class="card-header">
+          <h3 class="card-title">5-Year Survival Probability Curve</h3>
+          <span class="card-sub">Months 0 → 60 · Marks M6 Utility Shift &amp; M12 Cliff</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="survivalCanvas" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#1d6b57"></i>Cohort Survival S(t) %</span>
+          <span><i class="legend-dot" style="background:#c85a32"></i>M12 Habituation Cliff</span>
+          <span><i class="legend-dot" style="background:#2c4c63"></i>Current Month Marker</span>
+        </div>
+      </article>
+
+      <!-- BENTO 3: NEUROBIOLOGICAL TRIAD TRAJECTORY -->
+      <article class="bento-card span-6">
+        <div class="card-header">
+          <h3 class="card-title">Neurobiological State Dynamics</h3>
+          <span class="card-sub">Passion P(t), Intimacy I(t), Conflict C(t) &amp; Utility U(t)</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="neuroCanvas" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#c85a32"></i>Passion P(t)</span>
+          <span><i class="legend-dot" style="background:#2c4c63"></i>Intimacy I(t)</span>
+          <span><i class="legend-dot" style="background:#b5423d"></i>Conflict C(t)</span>
+          <span><i class="legend-dot" style="background:#1d6b57"></i>Utility U(t) vs θ_a</span>
+        </div>
+      </article>
+
+      <!-- BENTO 4: PRESENT STATUS CLINICAL DIAGNOSTIC -->
+      <article class="bento-card span-7">
+        <div class="card-header">
+          <h3 class="card-title">Present Status Diagnostic Audit</h3>
+          <span class="card-sub">Real-time econometric &amp; attachment vulnerability scan</span>
+        </div>
+        <ul class="review-list" id="diagnosticList"></ul>
+      </article>
+
+      <!-- BENTO 5: COUNTERFACTUAL LONGEVITY BOOSTERS -->
+      <article class="bento-card span-5">
+        <div class="card-header">
+          <h3 class="card-title">Mathematical Longevity Boosters</h3>
+          <span class="card-sub">Simulated +24m survival gain from single edits</span>
+        </div>
+        <ul class="lever-list" id="leverList"></ul>
+      </article>
+
+      <!-- BENTO 6: LIVE EQUATIONS INSPECTOR -->
+      <article class="bento-card span-12">
+        <div class="card-header">
+          <h3 class="card-title">Live Governing Mathematical Equations</h3>
+          <span class="card-sub">Exact substituted values from Stage 1 Logit + Hybrid Bridge + Stage 2 ABM</span>
+        </div>
+        <div class="formula-grid" id="formulaGrid"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>SyncLab Empirical Engine · Zero data leaves your browser · Fisman &amp; Iyengar (2006) Columbia Calibration + 24–60m Multi-Attachment ABM</span>
+    <span>Seeds Locked · Reproducible Behavioral Science</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
