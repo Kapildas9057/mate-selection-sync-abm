@@ -46,3 +46,4 @@ Desktop.ini
 .vscode/
 .idea/
 *.log
+.firebase/

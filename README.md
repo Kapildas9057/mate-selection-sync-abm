@@ -43,5 +43,5 @@ Modular, deterministic Python 3.11+ research codebase coupling archival speed-da
    ```powershell
    .\.venv\Scripts\python.exe run_web.py
    ```
-   *(Live Hosted Web App: https://kapildas9057.github.io/mate-selection-sync-abm/)*
+   *(Live Firebase Hosting: https://synclab-love-abm.web.app | GitHub Pages: https://kapildas9057.github.io/mate-selection-sync-abm/)*
 
