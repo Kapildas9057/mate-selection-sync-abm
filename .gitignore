@@ -1,0 +1,48 @@
+# Python virtual environments & bytecode caches
+.venv/
+venv/
+env/
+.env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets, credentials, environment variables & keys (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*secret*
+*credentials*
+*token*
+*apikey*
+
+# Restricted longitudinal microdata & legacy OLE binaries (DUA & macro safety)
+*.doc
+*addhealth*
+*AddHealth*
+*icpsr*
+*ICPSR*
+*.dta
+*.sav
+*.por
+*.sas7bdat
+
+# Office temporary lock files (can leak local OS usernames) & OS/IDE metadata
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
